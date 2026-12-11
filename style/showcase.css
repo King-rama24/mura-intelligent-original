@@ -1,0 +1,425 @@
+/* =========================================================
+   MURA INTELLIGENT — Showcase (bento) & CTA
+   ========================================================= */
+
+.showcase {
+  --panel: #fafafa;
+  --tile: #ececec;
+  --dark: #1c1c1c;
+  padding: 20px 0 40px;
+}
+
+/* ---------- Grid ---------- */
+.bento {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: clamp(18px, 1.6vw, 28px);
+  display: grid;
+  grid-template-columns: 5fr 3.5fr 3.5fr;
+  grid-template-areas:
+    "intro  tabs   tabs"
+    "hub    sensor sensor"
+    "hub    camera rfid";
+  gap: clamp(12px, 1vw, 18px);
+}
+
+.bento > * { min-width: 0; }
+.bento-intro  { grid-area: intro; }
+.bento-tabs   { grid-area: tabs; }
+.bento-hub    { grid-area: hub; }
+.bento-sensor { grid-area: sensor; }
+.bento-camera { grid-area: camera; }
+.bento-rfid   { grid-area: rfid; }
+
+/* ---------- Intro ---------- */
+.bento-intro {
+  padding: clamp(16px, 2vw, 32px);
+  align-self: center;
+}
+.bento-title {
+  font-size: clamp(28px, 2.3vw, 42px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin-bottom: 18px;
+}
+.bento-desc {
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 540px;
+  margin-bottom: 28px;
+}
+
+.stats { display: flex; align-items: stretch; }
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 28px;
+}
+.stat:first-child { padding-left: 12px; }
+.stat + .stat { border-left: 1px solid #d0d0d0; }
+.stat-num {
+  font-size: clamp(26px, 2vw, 34px);
+  font-weight: 600;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+.stat-label {
+  font-size: clamp(14px, 1vw, 17px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ---------- Card base ---------- */
+.bento-card {
+  position: relative;
+  background: var(--tile);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out);
+}
+a.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(13, 31, 92, .1);
+}
+
+.bento-media {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.bento-media img {
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform .8s var(--ease-out);
+}
+a.bento-card:hover .bento-media img { transform: scale(1.06) rotate(-1deg); }
+
+.bento-text h3 {
+  font-size: clamp(20px, 1.6vw, 28px);
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+.bento-text p {
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.bento-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .35s, transform .35s var(--ease-out);
+}
+.bento-link svg { width: 16px; height: 16px; transition: transform .3s var(--ease-out); }
+a.bento-card:hover .bento-link { opacity: 1; transform: none; }
+a.bento-card:hover .bento-link svg { transform: translateX(4px); }
+
+/* ---------- Tabs (dark) ---------- */
+.bento-tabs {
+  background: var(--dark);
+  flex-direction: column;
+  min-height: clamp(300px, 22vw, 400px);
+  padding: 22px 24px 20px;
+}
+
+.tab-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.tab {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 0 14px;
+  font-family: inherit;
+  font-size: clamp(14px, 1.1vw, 18px);
+  font-weight: 500;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .45);
+  transition: color .3s;
+}
+.tab:hover { color: rgba(255, 255, 255, .75); }
+.tab.active { color: #fff; font-weight: 600; }
+
+.tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(100% / 3);
+  height: 2px;
+  background: var(--primary);
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform .5s var(--ease-out);
+}
+.tab-indicator::before {
+  content: "";
+  position: absolute;
+  inset: 0 25%;
+  background: #fff;
+  border-radius: 2px;
+}
+/* bar progress auto-rotate */
+.bento-tabs.playing .tab-indicator::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #6f8fff;
+  transform-origin: left;
+  animation: tabFill var(--tab-ms, 4500ms) linear forwards;
+}
+.bento-tabs.paused .tab-indicator::after { animation-play-state: paused; }
+@keyframes tabFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.tab-panels {
+  position: relative;
+  flex: 1;
+  margin-top: 14px;
+}
+.tab-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(30px) scale(.97);
+  transition:
+    opacity .5s ease,
+    transform .7s var(--ease-out),
+    visibility 0s linear .5s;
+}
+.tab-panel.active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity .5s ease .1s,
+    transform .7s var(--ease-out) .1s,
+    visibility 0s;
+}
+.tab-panel.leaving { transform: translateX(-30px) scale(.97); }
+.tab-panel img {
+  max-height: 78%;
+  max-width: 80%;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .5));
+}
+.tab-caption {
+  font-size: 15px;
+  color: rgba(255, 255, 255, .6);
+  text-align: center;
+}
+
+/* ---------- Hub (tall) ---------- */
+.bento-hub {
+  align-items: center;
+  gap: clamp(16px, 2vw, 36px);
+  padding: clamp(24px, 2vw, 36px);
+}
+.bento-hub .bento-media { flex: 0 0 38%; }
+.bento-hub .bento-media img { max-height: 340px; }
+.bento-hub .bento-text { flex: 1; }
+
+/* ---------- Sensor (wide, image bleed right) ---------- */
+.bento-sensor {
+  align-items: center;
+  min-height: 190px;
+  padding-left: clamp(20px, 2vw, 28px);
+}
+.bento-sensor .bento-text { flex: 1; padding: 24px 0; max-width: 480px; }
+.bento-sensor .bento-media {
+  flex: 0 0 42%;
+  align-self: stretch;
+  place-items: center end;
+}
+.bento-sensor .bento-media img {
+  max-height: 200px;
+  margin-right: -10px;
+}
+
+/* ---------- Small cards ---------- */
+.bento-small {
+  align-items: stretch;
+  min-height: 180px;
+}
+.bento-small .bento-text {
+  flex: 1;
+  padding: 20px 6px 20px clamp(18px, 1.6vw, 24px);
+}
+.bento-small .bento-text h3 { font-size: clamp(16px, 1.2vw, 20px); margin-bottom: 10px; }
+.bento-small .bento-text p  { font-size: clamp(13px, .9vw, 15px); line-height: 1.5; }
+.bento-small .bento-media { flex: 0 0 45%; padding: 12px; }
+.bento-small .bento-photo { padding: 0; }
+.bento-small .bento-photo img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+
+/* =========================================================
+   CTA
+   ========================================================= */
+.cta-section { padding: 0 0 100px; }
+
+.cta {
+  background: #1c1c1c;
+  color: #fff;
+  border-radius: 6px;
+  padding: clamp(28px, 3vw, 48px) clamp(24px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(32px, 4vw, 80px);
+  position: relative;
+  overflow: hidden;
+}
+/* glow halus yang ikut kursor */
+.cta::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  left: var(--mx, 20%);
+  top: var(--my, 50%);
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(31, 69, 200, .28) 0%, transparent 65%);
+  pointer-events: none;
+  transition: left .3s ease-out, top .3s ease-out;
+}
+.cta > * { position: relative; }
+
+.cta-eyebrow {
+  font-size: 13px;
+  letter-spacing: .04em;
+  color: rgba(255, 255, 255, .8);
+  margin-bottom: 14px;
+}
+.cta-title {
+  font-size: clamp(26px, 2.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 24px;
+}
+
+.btn-quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 4px;
+  font-size: 17px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, .06);
+  transition: background .3s, border-color .3s, transform .3s;
+}
+.btn-quote svg { width: 18px; height: 18px; transition: transform .4s var(--ease-out); }
+.btn-quote:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.btn-quote:hover svg { transform: translate(4px, -4px); }
+
+.cta-points {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 32px);
+}
+.cta-point { display: flex; gap: 16px; align-items: flex-start; }
+.cta-point svg {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  color: #3b63f0;
+  transition: transform .5s var(--ease-out);
+}
+.cta-point:hover svg { transform: translateY(-4px) rotate(-6deg); }
+.cta-point h4 {
+  font-size: clamp(15px, 1.1vw, 18px);
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+.cta-point p {
+  font-size: clamp(12px, .85vw, 14px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .75);
+}
+
+/* =========================================================
+   Scroll reveal
+   ========================================================= */
+.sc-reveal {
+  opacity: 0;
+  translate: 0 40px;
+  transition:
+    opacity .9s var(--ease-out),
+    translate .9s var(--ease-out),
+    transform .45s var(--ease-out),
+    box-shadow .45s var(--ease-out);
+  transition-delay: var(--d, 0s);
+}
+.sc-reveal.in-view { opacity: 1; translate: 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-reveal { opacity: 1 !important; translate: none !important; }
+  .tab-panel, .tab-indicator { transition: none !important; }
+  .bento-tabs .tab-indicator::after { display: none; }
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 1200px) {
+  .bento {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "intro  intro"
+      "tabs   tabs"
+      "hub    sensor"
+      "hub    camera"
+      "rfid   rfid";
+  }
+  .bento-hub { flex-direction: column; text-align: left; }
+  .bento-hub .bento-media { flex: none; }
+  .bento-hub .bento-media img { max-height: 240px; }
+
+  .cta { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .bento {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "intro" "tabs" "hub" "sensor" "camera" "rfid";
+  }
+  .bento-tabs { min-height: 320px; padding: 18px 16px; }
+  .tab { font-size: 11px; letter-spacing: 0; }
+  .bento-sensor .bento-media { flex-basis: 38%; }
+  .stat { padding: 4px 16px; gap: 10px; }
+  .stat:first-child { padding-left: 0; }
+  .stat-num { font-size: 24px; }
+  .stat-label { font-size: 13px; }
+
+  .cta-points { grid-template-columns: 1fr; }
+  .cta-section { padding-bottom: 64px; }
+}

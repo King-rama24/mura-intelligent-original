@@ -1,0 +1,227 @@
+/* =========================================================
+   MURA INTELLIGENT — Solutions carousel & Embedded banner
+   ========================================================= */
+
+/* ---------- Solutions ---------- */
+.solutions {
+  padding: 40px 0 90px;
+  scroll-margin-top: var(--nav-h);
+}
+
+.sol-title {
+  font-size: clamp(26px, 2vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin-bottom: 36px;
+}
+
+.sol-carousel {
+  --visible: 3;
+  --gap: 20px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 1.6vw, 28px);
+}
+
+.sol-viewport { overflow: hidden; border-radius: 4px; }
+
+.sol-track {
+  display: flex;
+  gap: var(--gap);
+  transition: transform .8s var(--ease-out);
+  will-change: transform;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.sol-track.dragging { transition: none; cursor: grabbing; }
+
+/* ---------- Card ---------- */
+.sol-card {
+  position: relative;
+  flex: 0 0 calc((100% - var(--gap) * (var(--visible) - 1)) / var(--visible));
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #d7d7d7;
+  isolation: isolate;
+}
+.sol-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s var(--ease-out), filter .6s ease;
+  pointer-events: none;
+}
+
+/* label kaca buram di bawah */
+.sol-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px 18px;
+  background: rgba(235, 235, 235, .72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background .5s ease, padding .5s var(--ease-out);
+}
+.sol-info h3 {
+  font-size: clamp(17px, 1.3vw, 22px);
+  font-weight: 600;
+  color: #111;
+  transition: color .4s;
+}
+.sol-info p {
+  font-size: clamp(13px, .95vw, 15px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .85);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height .6s var(--ease-out), opacity .4s ease, margin .5s var(--ease-out);
+}
+
+.sol-card:hover img,
+.sol-card:focus-visible img { transform: scale(1.08); filter: brightness(.85); }
+.sol-card:hover .sol-info,
+.sol-card:focus-visible .sol-info {
+  background: rgba(31, 69, 200, .82);
+  padding: 18px 18px 20px;
+}
+.sol-card:hover .sol-info h3,
+.sol-card:focus-visible .sol-info h3 { color: #fff; }
+.sol-card:hover .sol-info p,
+.sol-card:focus-visible .sol-info p { max-height: 80px; opacity: 1; margin-top: 6px; }
+.sol-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ---------- Arrows ---------- */
+.sol-arrow {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #444;
+  cursor: pointer;
+  transition: background .25s, color .25s, transform .25s;
+}
+.sol-arrow svg { width: 30px; height: 30px; }
+.sol-arrow:hover { background: var(--primary); color: #fff; }
+.sol-prev:hover { transform: translateX(-3px); }
+.sol-next:hover { transform: translateX(3px); }
+.sol-arrow:disabled { opacity: .3; pointer-events: none; }
+
+/* ---------- Progress bars ---------- */
+.sol-bars {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 30px;
+}
+.sol-bar {
+  position: relative;
+  width: 76px;
+  height: 5px;
+  border: none;
+  padding: 0;
+  background: #cfcfcf;
+  cursor: pointer;
+  overflow: hidden;
+}
+.sol-bar:hover { background: #bdbdbd; }
+.sol-bar.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #555;
+  transform-origin: left;
+  animation: solFill var(--sol-ms, 5000ms) linear forwards;
+}
+.sol-bars.paused .sol-bar.active::after { animation-play-state: paused; }
+.sol-bars.static .sol-bar.active::after { animation: none; }
+@keyframes solFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Embedded banner ---------- */
+.embedded { padding: 10px 0 110px; }
+
+.embedded-head {
+  text-align: center;
+  margin-bottom: 44px;
+}
+.embedded-head h2 {
+  font-size: clamp(30px, 2.6vw, 46px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+}
+.embedded-head p {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.1vw, 18px);
+  color: var(--muted);
+}
+
+/* banner melebar dari tengah saat di-scroll + parallax gambar */
+.embedded-banner {
+  --reveal: 0;                    /* 0 → 1, diatur oleh solutions.js */
+  position: relative;
+  aspect-ratio: 16 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #cfcfcf;
+  clip-path: inset(0 calc((1 - var(--reveal)) * 12%) round 6px);
+}
+.embedded-banner img {
+  position: absolute;
+  left: 0;
+  top: -12%;
+  width: 100%;
+  height: 124%;
+  object-fit: cover;
+  transform: translateY(var(--parallax, 0px)) scale(calc(1.15 - var(--reveal) * .15));
+  will-change: transform;
+}
+
+/* ---------- Scroll reveal ---------- */
+.so-reveal {
+  opacity: 0;
+  translate: 0 36px;
+  transition: opacity .9s var(--ease-out), translate .9s var(--ease-out);
+}
+.so-reveal.in-view { opacity: 1; translate: 0 0; }
+
+.sol-carousel.in-view .sol-card { animation: solCardIn .9s var(--ease-out) both; }
+.sol-carousel.in-view .sol-card:nth-child(2) { animation-delay: .1s; }
+.sol-carousel.in-view .sol-card:nth-child(3) { animation-delay: .2s; }
+@keyframes solCardIn {
+  from { opacity: 0; translate: 40px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .so-reveal { opacity: 1 !important; translate: none !important; }
+  .sol-track { transition: none; }
+  .embedded-banner { clip-path: none; }
+  .embedded-banner img { transform: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .sol-carousel { --visible: 2; --gap: 14px; }
+  .embedded-banner { aspect-ratio: 16 / 7; }
+}
+@media (max-width: 600px) {
+  .solutions { padding-bottom: 64px; }
+  .sol-carousel {
+    --visible: 1;
+    grid-template-columns: 1fr;
+  }
+  .sol-arrow { display: none; }  /* di HP cukup swipe */
+  .sol-info p { max-height: 80px; opacity: 1; margin-top: 6px; color: #444; }
+  .sol-bar { width: 24px; }
+  .embedded { padding-bottom: 72px; }
+  .embedded-banner { aspect-ratio: 4 / 3; }
+}

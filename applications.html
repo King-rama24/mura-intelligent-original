@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applications — Mura Intelligent</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style/style.css" />
+  <link rel="stylesheet" href="style/applications.css" />
+  <link rel="stylesheet" href="style/about.css" />
+  <link rel="stylesheet" href="style/footer.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">mura–intelligent</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="applications.html" class="active">Applications</a></li>
+        <li><a href="support.html">Supports</a></li>
+        <li><a href="index.html#about">Company</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#" class="btn-contact">
+          <span class="label">Contact Person</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+            <path d="M15 2a7 7 0 0 1 7 7"/><path d="M15 6a3 3 0 0 1 3 3"/>
+          </svg>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ================= APPLICATIONS HERO ================= -->
+    <section class="ap-hero">
+      <div class="container">
+        <div class="ap-hero-card">
+          <div class="ap-hero-media">
+            <img src="img/applications/hero-power-plant.jpg" alt="Industrial power plant at sunset" />
+          </div>
+          <div class="ap-hero-text">
+            <h1 class="ap-title">WHY CHOOSE<br />MURA?</h1>
+            <p class="ap-desc">
+              <strong>Industrial PC applications</strong> are decided by the environment, not the
+              datasheet: the buses already installed in the plant, the dust or washdown the terminal
+              has to survive, the compute the software actually needs — and the cutout it has to fit.
+              Every segment below is a selection guide written from deployments, with the port count,
+              the temperature range and the specification to quote against.
+            </p>
+            <div class="ap-stats">
+              <div class="ap-stat"><span class="ap-num" data-target="6">0</span><span>Industrial<br />sectors</span></div>
+              <div class="ap-stat"><span class="ap-num" data-target="7">0</span><span>Product<br />lines</span></div>
+              <div class="ap-stat"><span class="ap-num" data-target="24" data-suffix="/7">0</span><span>Technical<br />support</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTORS ================= -->
+    <section class="ap-sectors" id="sectors">
+      <div class="container">
+        <div class="ap-head ap-reveal">
+          <h2>Mura Operates in Several Industrial Sectors</h2>
+          <p>
+            Start from the application rather than the part number. Each guide covers what the
+            environment demands, which MURA platform answers it, and the ports, cutout and
+            temperature range to quote against.
+          </p>
+        </div>
+
+        <div class="ap-grid">
+
+          <a href="#" class="ap-card ap-reveal" id="cnc-machine">
+            <div class="ap-media">
+              <img src="img/solutions/cnc-machine.jpg" alt="Operator at a CNC machine" loading="lazy" />
+              <span class="ap-tag">Industrial PC · Remote I/O</span>
+            </div>
+            <div class="ap-body">
+              <h3>CNC MACHINE</h3>
+              <p>CNC architecture, the axes and the controller — and the industrial PC or panel PC that runs the HMI.</p>
+              <span class="ap-link">View solution <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+          <a href="#" class="ap-card ap-reveal" id="energy-power">
+            <div class="ap-media">
+              <img src="img/solutions/energy-power.jpg" alt="Wind turbines and solar panels" loading="lazy" />
+              <span class="ap-tag">Panel PC · Sensor</span>
+            </div>
+            <div class="ap-body">
+              <h3>ENERGY &amp; POWER</h3>
+              <p>Substation HMIs, fixed monitoring terminals and field inspection computers for energy infrastructure.</p>
+              <span class="ap-link">View solution <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+          <a href="#" class="ap-card ap-reveal" id="digital-medical">
+            <div class="ap-media">
+              <img src="img/solutions/digital-medical.jpg" alt="Medical laboratory with monitors" loading="lazy" />
+              <span class="ap-tag">Panel PC · Smart Camera</span>
+            </div>
+            <div class="ap-body">
+              <h3>DIGITAL MEDICAL</h3>
+              <p>Stable, easy-to-clean computing for laboratory instruments, diagnostic stations and hospital systems.</p>
+              <span class="ap-link">View solution <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+          <a href="#" class="ap-card ap-reveal" id="food-beverage">
+            <div class="ap-media">
+              <img src="img/solutions/food-beverage.jpg" alt="Worker in a food processing plant" loading="lazy" />
+              <span class="ap-tag">IP65 / IP69K Panel PC</span>
+            </div>
+            <div class="ap-body">
+              <h3>FOOD &amp; BEVERAGE</h3>
+              <p>IP65 and IP69K panel PCs for washdown, condensation and gloved operation on food lines.</p>
+              <span class="ap-link">View solution <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+          <a href="#" class="ap-card ap-reveal" id="logistics">
+            <div class="ap-media">
+              <img src="img/solutions/logistics.jpg" alt="Workers in a warehouse" loading="lazy" />
+              <span class="ap-tag">RFID · Scanner · Industrial PC</span>
+            </div>
+            <div class="ap-body">
+              <h3>LOGISTICS &amp; WAREHOUSING</h3>
+              <p>Smart logistics, sortation and warehouse terminals, and the upgrade path behind them.</p>
+              <span class="ap-link">View solution <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+          <a href="#" class="ap-card ap-reveal" id="machine-vision">
+            <div class="ap-media">
+              <img src="img/solutions/machine-vision.jpg" alt="Machine vision inspection workstation" loading="lazy" />
+              <span class="ap-tag">Smart Camera · Industrial PC</span>
+            </div>
+            <div class="ap-body">
+              <h3>MACHINE VISION</h3>
+              <p>GigE camera platforms and GPU-accelerated servers for inline inspection and AOI.</p>
+              <span class="ap-link">View solution <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  <!-- ================= PLATFORM FAMILY ================= -->
+  <section class="ap-platform">
+    <div class="container">
+      <div class="ap-platform-head ap-reveal">
+        <h2>One platform family behind every segment</h2>
+        <p>
+          Whatever the industry, the same engineering decisions decide whether the terminal
+          survives the environment and whether the project can be maintained five years later.
+        </p>
+      </div>
+
+      <div class="ap-features">
+        <article class="ap-feature ap-reveal">
+          <span class="ap-feature-no">01</span>
+          <h3>Panel PC, monitor or box — one platform behind them</h3>
+          <p>
+            The panel PC and the box PC line share the same board (MRA-S1EXA / MRA-T2EXB), so
+            spares, BIOS images and function cards are common across a machine, its cabinet and
+            its operator stations.
+          </p>
+        </article>
+
+        <article class="ap-feature ap-reveal">
+          <span class="ap-feature-no">02</span>
+          <h3>Serial and Ethernet for the buses already installed</h3>
+          <p>
+            One unit carries 2× RS-232 + 1× RS-485, 6× USB and dual Gigabit LAN — Modbus RTU to
+            drives and meters, BACnet/IP or Modbus TCP on the plant network, without adding
+            converters.
+          </p>
+        </article>
+
+        <article class="ap-feature ap-reveal">
+          <span class="ap-feature-no">03</span>
+          <h3>Fanless, and sealed where it matters</h3>
+          <p>
+            No fan and no filter to service, and an IP65 front panel (IP69K on the washdown range)
+            for washdown, dust and condensation — the difference between a terminal that lasts
+            and one that is replaced.
+          </p>
+        </article>
+
+        <article class="ap-feature ap-reveal">
+          <span class="ap-feature-no">04</span>
+          <h3>Modular compute: swap the board, keep the cutout</h3>
+          <p>
+            Board-to-board architecture: replace the compute board, or add CAN bus, extra LAN,
+            isolated serial or 4G later. The cutout, the wiring and the panel stay where they are.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTOR CTA ================= -->
+  <section class="ap-sector-cta">
+    <div class="container">
+      <h2 class="ap-interest ap-reveal">INTERESTED IN USING <span>MURA</span> IN YOUR INDUSTRY?</h2>
+      <!-- Sector CTA -->
+      <div class="sector ab-reveal">
+        <h2 class="sector-title">Tell us what about your sector industries</h2>
+        <p class="sector-desc">
+          Looking for the right intelligent solutions for your business? Share your industrial
+          requirements, application needs, and technical specifications. MURA Intelligent is
+          ready to help you find the right products and solutions to improve your operational
+          efficiency.
+        </p>
+        <a href="#contact" class="btn-sector">
+          Talk to Mura Intelligent
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-col ft-reveal">
+          <h4>Get in Touch</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="applications.html">Application</a></li>
+            <li><a href="support.html">Supports</a></li>
+            <li><a href="index.html#about">Company</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col ft-reveal">
+          <h4>Contact Us</h4>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+123456789">+123456789</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+              <a href="mailto:mura-intelligent@gmail.com">mura-intelligent@gmail.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>8th Floor, Building 1B, Shangzhi Technology Park, Guangming Avenue, Guangming District, Shenzhen</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col ft-reveal">
+          <h4>Drop Your Email</h4>
+          <form class="footer-form" id="emailForm" novalidate>
+            <label for="footerEmail" class="sr-only">Email address</label>
+            <input type="email" id="footerEmail" name="email" placeholder="you@company.com" autocomplete="email" required />
+            <button type="submit">
+              <span class="btn-label">Send Email Address</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="footer-brand ft-reveal">
+          <a href="index.html" class="footer-logo">mura–intelligent</a>
+          <p>
+            Looking for the right intelligent solutions for your business? Share your industrial
+            requirements, application needs, and technical specifications. MURA Intelligent is
+            ready to help you find the right products and solutions to improve your operational
+            efficiency.
+          </p>
+        </div>
+
+        <!-- watermark dekoratif -->
+        <svg class="footer-watermark" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="10"/>
+          <path d="M52 140V72l48 46 48-46v68" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Mura Intelligent. All rights reserved.</p>
+        <button class="back-top" id="backTop" aria-label="Back to top">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="script/script.js"></script>
+  <script src="script/applications.js"></script>
+  <script src="script/about.js"></script>
+  <script src="script/footer.js"></script>
+</body>
+</html>

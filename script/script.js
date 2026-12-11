@@ -11,7 +11,7 @@ const features = document.getElementById("features");
 window.addEventListener("load", () => {
   requestAnimationFrame(() => document.body.classList.add("loaded"));
   // feature strip baru diamati setelah animasi hero hampir selesai
-  setTimeout(() => observer.observe(features), 1300);
+  if (features) setTimeout(() => observer.observe(features), 1300);
 });
 
 // 2. Toggle menu mobile

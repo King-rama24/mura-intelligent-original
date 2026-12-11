@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — Mura Intelligent</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style/style.css" />
+  <link rel="stylesheet" href="style/catalog.css" />
+  <link rel="stylesheet" href="style/showcase.css" />
+  <link rel="stylesheet" href="style/about.css" />
+  <link rel="stylesheet" href="style/footer.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">mura–intelligent</a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="applications.html">Applications</a></li>
+        <li><a href="support.html">Supports</a></li>
+        <li><a href="index.html#about">Company</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#" class="btn-contact">
+          <span class="label">Contact Person</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+            <path d="M15 2a7 7 0 0 1 7 7"/><path d="M15 6a3 3 0 0 1 3 3"/>
+          </svg>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ================= PRODUCTS HERO ================= -->
+    <section class="ct-hero">
+      <div class="container">
+        <div class="ct-hero-card">
+          <div class="ct-hero-text">
+            <h1 class="ct-title">BEST QUALITY<br />PERFORMANCED</h1>
+            <p class="ct-desc">
+              <strong>MURA INTELLIGENT</strong> Industrial Panel PCs combine an industrial-grade
+              computer, display, and touchscreen in a single rugged enclosure for machine control,
+              automation, HMI, and industrial monitoring. MURA Intelligent also supports
+              <strong>customized Panel PC design, including enclosure, I/O, mounting, display,
+              and computing specifications.</strong>
+            </p>
+            <a href="#contact" class="ct-btn">
+              Request Quotation
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+          </div>
+          <div class="ct-hero-media">
+            <img src="img/hero-products.svg" alt="MURA Industrial Panel PC, ultrasonic sensor and industrial hub" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATALOG ================= -->
+    <section class="catalog" id="catalog">
+      <div class="container catalog-layout">
+
+        <!-- Sidebar filter -->
+        <aside class="ct-sidebar">
+          <button class="ct-side-toggle" id="sideToggle" aria-expanded="true" aria-controls="categoryList">
+            Category
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <!-- diisi otomatis oleh catalog.js dari data CATEGORIES -->
+          <nav class="ct-categories" id="categoryList" aria-label="Product categories"></nav>
+        </aside>
+
+        <!-- Main list -->
+        <div class="ct-main">
+          <div class="ct-head">
+            <div>
+              <h2 class="ct-heading" id="catHeading">INDUSTRIAL PC</h2>
+              <p class="ct-count" id="catCount" aria-live="polite"></p>
+            </div>
+            <label class="ct-search">
+              <input type="search" id="catSearch" placeholder="Search..." aria-label="Search product" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            </label>
+          </div>
+
+          <div class="ct-chips" id="activeChips"></div>
+
+          <div class="ct-grid" id="productGrid"></div>
+
+          <div class="ct-empty" id="catEmpty" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11h5"/></svg>
+            <p>No product found.</p>
+            <button class="ct-reset" id="resetFilter">Reset filter</button>
+          </div>
+
+          <nav class="ct-pagination" id="pagination" aria-label="Product pages" hidden></nav>
+        </div>
+
+      </div>
+    </section>
+  <!-- ================= SHOWCASE (BENTO) ================= -->
+  <section class="showcase" id="showcase">
+    <div class="container">
+      <div class="bento">
+
+        <!-- Intro + stats -->
+        <div class="bento-intro sc-reveal">
+          <h2 class="bento-title">Powerful Performance,<br />Built to Last</h2>
+          <p class="bento-desc">
+            Designed to deliver reliable performance and exceptional durability,
+            our industrial PCs provide the computing power your business needs
+            to operate efficiently.
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-num"><span class="counter" data-target="100">0</span>%</span>
+              <span class="stat-label">Sturdy<br />Material</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num"><span class="counter" data-target="100">0</span>%</span>
+              <span class="stat-label">Fast &amp; High<br />Performance</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs card (dark) -->
+        <div class="bento-card bento-tabs sc-reveal" id="ipcTabs">
+          <div class="tab-list" role="tablist" aria-label="Industrial PC highlights">
+            <button class="tab active" role="tab" aria-selected="true" data-tab="0">Materials</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="1">Performance</button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="2">Communication</button>
+            <span class="tab-indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="tab-panels">
+            <div class="tab-panel active" role="tabpanel">
+              <img src="img/showcase/ipc-materials.png" alt="Industrial PC with aluminium front panel" loading="lazy" />
+              <p class="tab-caption">Premium-grade housing built for harsh industrial environments.</p>
+            </div>
+            <div class="tab-panel" role="tabpanel">
+              <img src="img/showcase/ipc-performance.png" alt="Industrial PC performance" loading="lazy" />
+              <p class="tab-caption">Fast, stable processing for non-stop 24/7 operation.</p>
+            </div>
+            <div class="tab-panel" role="tabpanel">
+              <img src="img/showcase/ipc-communication.png" alt="Industrial PC communication ports" loading="lazy" />
+              <p class="tab-caption">Rich I/O and built-in RFID for seamless data exchange.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hub -->
+        <a href="#" class="bento-card bento-hub sc-reveal">
+          <div class="bento-media">
+            <img src="img/showcase/industrial-hub.png" alt="Industrial Hub" loading="lazy" />
+          </div>
+          <div class="bento-text">
+            <h3>Seamlessly Connected to Your Business</h3>
+            <p>
+              Simplify your operations with reliable connectivity and seamless real-time
+              data communication across your industrial systems, ensuring efficient
+              integration, smooth workflows, and consistent performance throughout
+              your business operations.
+            </p>
+            <span class="bento-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+
+        <!-- Sensor -->
+        <a href="#" class="bento-card bento-sensor sc-reveal">
+          <div class="bento-text">
+            <h3>Precision Meets Innovation</h3>
+            <p>
+              Advanced sensing technology designed to deliver accurate detection,
+              consistent results, and dependable performance.
+            </p>
+            <span class="bento-link">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="bento-media">
+            <img src="img/showcase/sensor.png" alt="Ultrasonic Sensor" loading="lazy" />
+          </div>
+        </a>
+
+        <!-- Camera -->
+        <a href="#" class="bento-card bento-small bento-camera sc-reveal">
+          <div class="bento-text">
+            <h3>One Platform, Endless Possibilities</h3>
+            <p>
+              Flexible technology that adapts to diverse industrial applications,
+              bringing smarter solutions to every operation.
+            </p>
+          </div>
+          <div class="bento-media bento-photo">
+            <img src="img/showcase/smart-camera.jpg" alt="Smart Camera" loading="lazy" />
+          </div>
+        </a>
+
+        <!-- RFID -->
+        <a href="#" class="bento-card bento-small bento-rfid sc-reveal">
+          <div class="bento-text">
+            <h3>Ready for Tomorrow's Technology</h3>
+            <p>
+              Future-ready communication solutions built for seamless integration,
+              reliable connectivity, and evolving industrial needs, empowering
+              businesses with smarter data exchange.
+            </p>
+          </div>
+          <div class="bento-media">
+            <img src="img/showcase/rfid-reader.png" alt="RFID Reader" loading="lazy" />
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTOR CTA ================= -->
+  <section class="ct-sector">
+    <div class="container">
+      <!-- Sector CTA -->
+      <div class="sector ab-reveal">
+        <h2 class="sector-title">Tell us what about your sector industries</h2>
+        <p class="sector-desc">
+          Looking for the right intelligent solutions for your business? Share your industrial
+          requirements, application needs, and technical specifications. MURA Intelligent is
+          ready to help you find the right products and solutions to improve your operational
+          efficiency.
+        </p>
+        <a href="#contact" class="btn-sector">
+          Talk to Mura Intelligent
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-col ft-reveal">
+          <h4>Get in Touch</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="applications.html">Application</a></li>
+            <li><a href="support.html">Supports</a></li>
+            <li><a href="index.html#about">Company</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col ft-reveal">
+          <h4>Contact Us</h4>
+          <ul class="footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+123456789">+123456789</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+              <a href="mailto:mura-intelligent@gmail.com">mura-intelligent@gmail.com</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>8th Floor, Building 1B, Shangzhi Technology Park, Guangming Avenue, Guangming District, Shenzhen</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col ft-reveal">
+          <h4>Drop Your Email</h4>
+          <form class="footer-form" id="emailForm" novalidate>
+            <label for="footerEmail" class="sr-only">Email address</label>
+            <input type="email" id="footerEmail" name="email" placeholder="you@company.com" autocomplete="email" required />
+            <button type="submit">
+              <span class="btn-label">Send Email Address</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="footer-brand ft-reveal">
+          <a href="index.html" class="footer-logo">mura–intelligent</a>
+          <p>
+            Looking for the right intelligent solutions for your business? Share your industrial
+            requirements, application needs, and technical specifications. MURA Intelligent is
+            ready to help you find the right products and solutions to improve your operational
+            efficiency.
+          </p>
+        </div>
+
+        <!-- watermark dekoratif -->
+        <svg class="footer-watermark" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="10"/>
+          <path d="M52 140V72l48 46 48-46v68" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Mura Intelligent. All rights reserved.</p>
+        <button class="back-top" id="backTop" aria-label="Back to top">
+          Back to top
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="script/script.js"></script>
+  <script src="script/catalog.js"></script>
+  <script src="script/showcase.js"></script>
+  <script src="script/about.js"></script>
+  <script src="script/footer.js"></script>
+</body>
+</html>
